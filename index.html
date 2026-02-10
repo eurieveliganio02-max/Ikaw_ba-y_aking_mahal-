@@ -1,0 +1,572 @@
+<!--DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map Code</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="floor-plan-container">
+
+  <div class="map-wrapper">
+     Top Section 
+    <div class="top-row">
+      <div class="room nf-201">NF 201 Computer Lab</div>
+      <div class="corridor-h">
+        <div class="room small-cr">Crrr</div>
+        <div class="stairs-v"></div>
+      </div>
+      <div class="room nf-202" >NF 202 Computer Lab</div>
+      <div class="room nf-room" >NF 203</div>
+      <div class="room nf-room" >NF 204</div>
+      <div class="room nf-room" >NF 205</div>
+      <div class="corridor-h">
+        <div class="room small-cr">CR</div>
+        <div class="stairs-v"></div>
+      </div>
+      <div class="room college-lib">College Library</div>
+      
+      <div class="top-right-cluster">
+         <div class="room dean-office" onclick="editLabel(this)">NF 208 Dean's Office</div>
+         <div class="room nf-room-top" onclick="editLabel(this)">NF 209</div>
+         <div class="room nf-room-top" onclick="editLabel(this)">NF 209</div>
+         <div class="room nf-room-top" onclick="editLabel(this)">NF 210</div>
+      </div>
+    </div>
+
+     Middle Section 
+    <div class="middle-area">
+       Left Block (CB Rooms) 
+      <div class="cb-block">
+        <div class="cb-row">
+          <div class="room small-cr-v" onclick="editLabel(this)">CR</div>
+          <div class="room cb-room" onclick="editLabel(this)">CB 204</div>
+          <div class="room cb-room" onclick="editLabel(this)">CB 203</div>
+          <div class="room cb-room" onclick="editLabel(this)">CB 202</div>
+          <div class="room cb-room" onclick="editLabel(this)">CB 201</div>
+          <div class="stairs-h"></div>
+        </div>
+        <div class="cb-center">
+          <div class="room cb-inner" onclick="editLabel(this)">CB 209</div>
+          <div class="room cb-inner" onclick="editLabel(this)">CB 210</div>
+          <div class="room cb-inner-large" onclick="editLabel(this)">CB 211</div>
+        </div>
+        <div class="cb-row">
+          <div class="room small-cr-v" onclick="editLabel(this)">CR</div>
+          <div class="room cb-room" onclick="editLabel(this)">CB 205</div>
+          <div class="room cb-room" onclick="editLabel(this)">CB 206</div>
+          <div class="room cb-room" onclick="editLabel(this)">CB 207</div>
+          <div class="room cb-room" onclick="editLabel(this)">CB 208</div>
+          <div class="stairs-h"></div>
+        </div>
+      </div>
+
+       Right Block (High School Lib & MB Rooms) 
+      <div class="right-wing">
+        <div class="hs-lib-col">
+          <div class="room avp-office" onclick="editLabel(this)">Office of the AVP</div>
+          <div class="room hs-library" onclick="editLabel(this)">High School Library</div>
+        </div>
+        
+        <div class="nb-col">
+          <div class="room nb-room" onclick="editLabel(this)">NB 202</div>
+          <div class="room nb-room" onclick="editLabel(this)">NB 201</div>
+        </div>
+
+        <div class="mb-col">
+          <div class="room tiny-room" onclick="editLabel(this)">Accreditation RM</div>
+          <div class="room tiny-room" onclick="editLabel(this)">SERVER RM</div>
+          <div class="room mb-room" onclick="editLabel(this)">MB 203</div>
+          <div class="room mb-room" onclick="editLabel(this)">MB 202</div>
+          <div class="room mb-room" onclick="editLabel(this)">MB 201</div>
+          <div class="bottom-mb-corner">
+            <div class="stairs-v-small"></div>
+            <div class="room tiny-cr" onclick="editLabel(this)">CR</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+     Bottom Section (SHS Rooms) 
+    <div class="bottom-row">
+      <div class="left-shs-wing">
+        <div class="room ncb-room" onclick="editLabel(this)">NCB 201</div>
+        <div class="ncb-bottom">
+          <div class="room tiny-cr" onclick="editLabel(this)">CR</div>
+          <div class="stairs-v-small"></div>
+        </div>
+      </div>
+      
+      <div class="shs-main-strip">
+        <div class="shs-rooms-container">
+          <div class="room shs-room" onclick="editLabel(this)">SHS 200</div>
+          <div class="room shs-room" onclick="editLabel(this)">SHS 201</div>
+          <div class="shs-stairs-block">
+            <div class="stairs-v-small"></div>
+            <div class="stairs-v-small"></div>
+            <div class="room tiny-cr" onclick="editLabel(this)">CR</div>
+          </div>
+          <div class="room shs-room" onclick="editLabel(this)">SHS 203</div>
+          <div class="room shs-room" onclick="editLabel(this)">SHS 204</div>
+          <div class="room shs-room" onclick="editLabel(this)">SHS 205</div>
+          <div class="room shs-room" onclick="editLabel(this)">SHS 206</div>
+          <div class="room shs-room" onclick="editLabel(this)">SHS 207</div>
+          <div class="room shs-room" onclick="editLabel(this)">SHS 208</div>
+          <div class="room shs-room" onclick="editLabel(this)">SHS 209</div>
+          <div class="room shs-room" onclick="editLabel(this)">SHS 210</div>
+          <div class="room elem-lib" onclick="editLabel(this)">Elementary Library</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function editLabel(element) {
+  const currentText = element.innerText;
+  const newText = prompt("Enter new label for this room:", currentText);
+  if (newText !== null && newText.trim() !== "") {
+    element.innerText = newText;
+  }
+}
+</script>
+
+</body>
+</html-->
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>A.U.M.V.S</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<header>
+  
+    <nav>
+      <div class="navie">
+        <a id="---DO NOT EDIT THIS---" href="#fmap"><h2>Ground Floor</h2></a>
+        <a id="---DO NOT EDIT THIS---" href="#smap"><h2>Second Floor</h2></a>
+        <a id="---DO NOT EDIT THIS---" href="#tmap"><h2>Third Floor</h2></a>
+        <a id="---DO NOT EDIT THIS---" href="#flmap"><h2>Fourth Floor</h2></a>
+        <a id="---DO NOT EDIT THIS---" href="360.html" target="_blank"><h2>360 View</h2></a>
+        <a id="---DO NOT EDIT THIS---" href="#-------search bar------"><h2>Search</h2></a>
+        <a id="---DO NOT EDIT THIS---" href="#navPanel"><h2>Location Finder</h2></a>
+        <a href="landingPage.html">LogOut</a>
+      </div>
+    </nav>
+</header>
+<body>
+  
+<section id="fmap">
+<div class="floor1"><hr>
+<h1 id="ttext">Ground Floor</h1>
+
+
+<div class="map-container">
+    <img src="f1.jpg" class="floor-image">
+    <svg id="routeLayer"></svg>
+
+    <!-- 57 Labels -->
+    <a id="img_in_chemlab" href="NF 101 Chemistry Laboratory_.jpg" target="_blank"><div class="label b1"><h4 id="chemistrylabor">Chemistry Laboratory</h4></div></a>
+    <a id="img_in_stockroom" href="STO.jpg"><div class="label b2" target="_blank"><h4 id="stockroom">Stock Room</h4></div></a>
+    <a id="img_in_crrm" href="CR.jpg"></a><div class="label b3" target="_blank"><h4 id="comfortroombd">CR</h4></div></a>
+    <a id="img_in_hotkit" href="HOT KITCHEN_.jpg" target="_blank"SS><div class="label b4"><h4 id="hotkitchen">Hot <br>Kitchen</h4></div></a>
+    <a id="img_in_asianroom" href="Asian and Cold Kitchen.jpg" target="_blank"><div class="label b5"><h4 id="asiankitchen">Asian Kitchen</h4></div></a>
+    <a id="img_in_coldkitroom" href="Asian and Cold Kitchen.jpg" target="_blank"><div class="label b6"><h4 id="coldkitchen">Cold Kitchen</h4></div></a>
+    <a id="img_in_functroom" href="FUNCTION ROOM.jpg" target="_blank"><div class="label b7"><h4 id="functionroom">Function <br> Room</h4></div></a>
+    <a id="img_in_guestroom" href="NF 105 GUEST ROOM_.jpg" target="_blank"><div class="label b8"><h4 id="guestroom">Guest Room</h4></div></a>
+    <a id="img_in_stocom1" href="STO(1).jpg" target="_blank"><div class="label b9"><h4 id="stocom1">STO</h4></div></a>
+    <a id="img_in_comfortroom" href="CR_.jpg" target="_blank"><div class="label b10"><h4 id="comfortroom">CR</h4></div></a>
+
+    <a id="img_in_mocktra" href="MOCK TRAVEL OFFICE.jpg" target="_blank"><div class="label b11"><h4 id="mocktravel">Mock Travel <br>Office</h4></div></a>
+    <a id="img_in_recordroom" href="RECORDS SECTION_.jpg" target="_blank"><div class="label b12"><h4 id="recordroom">Record Section</h4></div></a>
+    <a id="img_in_officeofelemprin" href="OFFICE OF THE ELEMENTARY PRINCIPAL_.jpg" target="_blank"><div class="label b13"><h4 id="officeofelemprinc">Office Of Elem. <br> Principal</h4></div></a>
+    <a id="img_in_nfscience_108" href="NF 108 SCIENCE LABORATORY STOCK ROOM.jpg" target="_blank"><div class="label b14"><h4 id="nf108science">NF 108 Science <br> Laboratory Stockroom</h4></div></a>
+    <a id="img_in_nf109chemstry" href="NF 109 CHEMISTRY_.jpg"><div class="label b15" target="_blank"><h4 id="nf109chemistry">NF 109 Chemistry</h4></div></a>
+    <a id="img_in_nf110bio" href="NF 110 BIOLOGY_.jpg"><div class="label b16" target="_blank"><h4 id="nf110bio">NF 110 Biology</h4></div></a>
+    <a id="img_in_nf111physic" href="NF 111 PHYSICS LABORATORY_.jpg" target="_blank"><div class="label b17"><h4 id="nf111physic">NF 111 Physics Lab</h4></div></a>
+    <a id="img_in_bursar" href="BURSAR.jpg"><div class="label b18" target="_blank"><h4 id="bursar">Bursar</h4></div></a>
+    <a id="img_in_guidanceoff" href="GUIDANCE OFFICE.jpg" target="_blank"><div class="label b19"><h4 id="guidanceoff">Guidance <br> Office</h4></div></a>
+    <a id="img_in_digicom" href="DigiCom.jpg" target="_blank"><div class="label b20"><h4 id="digicom">Digicom</h4></div></a>
+
+    <a id="img_in_osa" href="OFFICE FOR STUDENT AFFAIRS_.jpg" target="_blank"><div class="label b21"><h4 id="osa">OSA</h4></div></a>
+    <a id="img_in_canteensto" href="CANTEEN(1).jpg"target="_blank"><div class="label b22"><h4 id="canteensto">Canteen</h4></div></a>
+    <a id="img_in_sto2" href=""><div class="label b23" target="_blank"><h4 id="sto2">STO</h4></div></a>
+    <a id="img_in_store" href=""><div class="label b24" target="_blank"><h4 id="store">Store</h4></div></a>
+    <a id="img_in_crm3" href="CR.jpg"><div class="label b25" target="_blank"><h4 id="crmb3">CR</h4></div></a>
+    <a id="img_in_crmb2" href="CR.jpg"><div class="label b26" target="_blank"><h4 id="crmb2">CR</h4></div></a>
+    <a id="img_in_consultrm" href=""><div class="label b27" target="_blank"><h4 id="consultroom">Consultation <br>Room</h4></div></a>
+    <a id="img_in_sto" href="STO.jpg"><div class="label b28" target="_blank"><h4 id="sto">STO</h4></div></a>
+    <a id="img_in_gatemb" href=""><div class="label b29" target="_blank"><h4 id="gatemb">Gate</h4></div></a>
+    <a id="img_in_mb102" href="MB 102.jpg"><div class="label b30" target="_blank"><h4 id="mb102">MB 102</h4></div></a>
+
+<a id="img_in_mb101" href="MB 101.jpg"><div class="label b31" target="_blank"><h4 id="mb101">MB 101</h4></div></a>
+    <a id="img_in_canteenshs" href="CANTEEN.jpg"><div class="label b32" target="_blank"><h4 id="canteenshs">Canteen</h4></div></a>
+    <a id="img_in_gate1" href=""><div class="label b33"><h4 id="gate1" target="_blank">Gate</h4></div></a>
+    <a id="img_in_shs110" href="SHS 110.jpg"><div class="label b34"target="_blank"><h4 id="shs110">SHS 110</h4></div></a>
+    <a id="img_in_shs109" href="SHS 109.jpg"><div class="label b35" target="_blank"><h4 id="shs109">SHS 109</h4></div></a>
+    <a id="img_in_shs108" href=""><div class="label b36"><h4 id="shs108" target="_blank">SHS 108</h4></div></a>
+    <a id="img_in_shs107" href=""><div class="label b37"><h4 id="shs107" target="_blank">SHS 107</h4></div></a>
+    <a id="img_in_shs106" href="SHS 106.jpg"><div class="label b38"target="_blank"><h4 id="shs106">SHS 106</h4></div></a>
+    <a id="img_in_shs105" href="SHS 105.jpg"><div class="label b39" target="_blank"><h4 id="shs105">SHS 105</h4></div></a>
+    <a id="img_in_shsofficeofviceprin" href="OFFICE OF THE ASSISTANT VICE PRESIDENT_.jpg" target="_blank"><div class="label b40"><h4 id="officeofviceprin">Office Of The <br>Vice Principal</h4></div></a>
+
+    <a id="img_in_clinic" href="CLINIC SHS 101.jpg" target="_blank"><div class="label b41"><h4 id="clinic">Clinic</h4></div></a>
+    <a id="img_in_seniorhihgfac" href="SENIOR HIGH FACULTY_.jpg" target="_blank"><div class="label b42"><h4 id="seniorhighfac">Senior High <br>School Faculty</h4></div></a>
+    <a id="img_in_officeofhighschoolprin" href="OFFICE OF THE HIGH SCHOOL PRINCIPAL_.jpg" target="_blank"><div class="label b43"><h4 id="officeofhighschoolprinc">Office Of The High <br>School Pricipal</h4></div></a>
+    <a id="img_in_guardhouse" href=""><div class="label b44"><h4 id="guardhouse">Guard House</h4></div></a>
+    <a id="img_in_maingate" href="MAIN GATE.jpg" target="_blank"><div class="label b45"><h4 id="maingate">Main Gate</h4></div></a>
+    <a id="img_in_canteenncb" href="CANTEEN(2).jpg" target="_blank"><div class="label b46"><h4 id="canteenncb">Canteen</h4></div></a>
+    <a id="img_in_ncb101" href=""><div class="label b47"><h4 id="ncb101">NCB 101</h4></div></a>
+    <a id="img_in_powerroom" href=""><div class="label b48"><h4 id="powerroom">Power Room</h4></div></a>
+    <a id="img_in_nb101" href="NB 101 & NB 202.jpg" target="_blank"><div class="label b49"><h4 id="nb101">NB 101</h4></div></a>
+    <a id="img_in_ba103" href="JUNIOR HIGH FACULTY_.jpg" target="_blank"><div class="label b50"><h4 id="ba103">BA 103 Junior <br>Faculty</h4></div></a>
+
+    <a id="img_in_ba102" href="AUDIO VISUAL ROOM BA 102.jpg" target="_blank"><div class="label b51"><h4 id="ba102">BA 102 Visual Room</h4></div></a>
+    <a id="img_in_ba101" href="MIDWIFERY BA 101.jpg" target="_blank"><div class="label b52"><h4 id="ba101">BA 101 Midwifery</h4></div></a>
+    <a id="img_in_tleroom" href="TLE ROOM.jpg" target="_blank"><div class="label b53"><h4 id="tleroom">TLE Room</h4></div></a>
+    <a id="img_in_stage" href="CB GROUNDS_STAGE.jpg" target="_blank"><div class="label b54"><h4 id="stage">Stage</h4></div></a>
+    <a id="img_in_crf1" href="CR_.jpg" target="_blank"><div class="label b55"><h4 id="crf1">CR</h4></div></a>
+    <a id="img_in_nb102" href="NB 101 & NB 202.jpg" target="_blank"><div class="label b56"><h4 id="nb102">NB 102</h4></div></a>
+</div>
+<p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Neque rem omnis molestias illum, repudiandae, veritatis unde illo sint cupiditate ut quas harum, ex velit? Id dolorem quaerat vero mollitia sunt.</p>
+
+<!-- ===== NAVIGATION FEATURE (ADDED ONLY) ===== -->
+<div id="navPanel" style="
+    background:#f1f1f1;
+    padding:15px;
+    margin-top:20px;
+    border-radius:10px;
+    max-width:600px;
+    margin-left:auto;
+    margin-right:auto;
+">
+
+<h3>Indoor Navigation</h3>
+
+<label>Set Your Location:</label>
+<select id="startSelect"></select>
+
+<label style="margin-left:10px;">Set Destination:</label>
+<select id="endSelect"></select>
+
+<button onclick="drawRoute()" style="margin-left:10px;">Show Path</button>
+<button onclick="clearRoute()" style="margin-left:5px;">Clear</button>
+
+</div>
+
+</section>
+<br><br>
+
+
+<section id="smap">
+  <div class="floor2">
+<h1 id="ttext">Second Floor</h1>
+<div class="map-container">
+  <img src="f2.jpg" class="floor-image">
+  
+
+  <a id="img_in_nf201" href="NF 201 COMPUTER LABORATORY 1.jpg" target="_blank"><div class="label a1"><h4 id="nf201">NF 201 Computer <br>Lab</h4></div></a>
+  <a id="img_in_crs5" href="CR_.jpg"><div class="label a3" target="_blank"><h4 id="crs5">CR</h4></div></a>
+  <a id="img_in_nf202" href="NF 202 COMPUTER LABORATORY 2.jpg" target="_blank"><div class="label a4"><h4 id="nf202">NF 202 Computer <br> Lab</h4></div></a>
+  <a id="img_in_nf203" href="NF 203.jpg" target="_blank"><div class="label a5" ><h4 id="nf203">NF 203</h4></div></a>
+  <a id="img_in_nf204" href="NF 204.jpg" target="_blank"><div class="label a8"><h4 id="nf204">NF 204</h4></div></a>
+  <a id="img_in_nf205" href="NF 205(1).jpg" target="_blank"><div class="label a9"><h4 id="nf205">NF 205</h4></div></a>
+  <a id="img_in_crs4" href=""><div class="label a10"><h4 id="crs4">CR</h4></div></a>
+  <a id="img_in_collegelib" href="NF 206 COLLEGE LIBRARY_.jpg" target="_blank"><div class="label a12"><h4 id="collegelib">College Library</h4></div></a>
+  <a id="img_in_nf207" href="DEAN_S OFFICE.jpg" target="_blank"><div class="label a14"><h4 id="nf207">NF 207 Dean's <br> Office</h4></div></a>
+  <a id="img_in_nf208" href=""><div class="label a15"><h4 id="nf208">NF 208</h4></div></a>
+  <a id="img_in_nf209" href="NF 209.jpg" target="_blank"><div class="label a16"><h4 id="nf209">NF 209</h4></div></a>
+  <a id="img_in_nf210" href="NF 210.jpg" target="_blank"><div class="label a17"><h4 id="nf210">NF 210</h4></div></a>
+  <a id="img_in_crs3" href=""><div class="label a18"><h4 id="crs3">CR</h4></div></a>
+  <a id="img_in_cb204" href="CB 204.jpg" target="_blank"><div class="label a19"><h4 id="cb204">CB 204</h4></div></a>
+  <a id="img_in_cb203" href="CB 203.jpg" target="_blank"><div class="label a20"><h4 id="cb203">CB 203</h4></div></a>
+  <a id="img_in_cb202" href="CB 202.jpg" target="_blank"><div class="label a21"><h4 id="cb202">CB 202</h4></div></a>
+  <a id="img_in_cb201" href="CB 210.jpg" target="_blank"><div class="label a22"><h4 id="cb201">CB 201</h4></div></a>
+  <a id="img_in_offofovp" href=""><div class="label a24"><h4 id="officeofavp">Office of the AVP</h4></div></a>
+  <a id="img_in_nv202" href="NB 202.jpg" target="_blank"><div class="label a25"><h4 id="nb202">NB 202</h4></div></a>
+  <a id="img_in_serverm" href="ACCREDITATION & SERVER ROOM.jpg" target="_blank"><div class="label a27"><h4 id="serverroom">Server Room</h4></div></a>
+  <a id="img_in_accreditation" href="ACCREDITATION & SERVER ROOM.jpg" target="_blank"><div class="label a28"><h4 id="accreditationrm">Accreditation Rm</h4></div></a>
+  <a id="img_in_stairs" href=""><div class="label a29"><h4 id="stairs">Stairs</h4></div></a>
+  <a id="img_in_mb203" href="MB 203.jpg"  target="_blank"><div class="label a30"><h4 id="mb203">MB 203</h4></div></a>
+  <a id="img_in_mb202" href="MB 202.jpg" target="_blank"><div class="label a31"><h4 id="mb202">MB 202</h4></div></a>
+  <a id="img_in_mb201" href="MB 201.jpg" target="_blank"><div class="label a32"><h4 id="mb201">MB 201</h4></div></a>
+  <a id="img_in_elemlib" href="ELEMENTARY LIBRARY_.jpg" target="_blank"><div class="label a34"><h4 id="elemlib">Elementary Library</h4></div></a>
+  <a id="img_in_shs210" href=""><div class="label a36"><h4 id="shs210">SHS 210</h4></div></a>
+  <a id="img_in_shs209" href="SHS 209.jpg" target="_blank"><div class="label a37"><h4 id="shs209">SHS 209</h4></div></a>
+  <a id="img_in_shs208" href="SHS 208.jpg" target="_blank"><div class="label a38"><h4 id="shs208">SHS 208</h4></div></a>
+  <a id="img_in_shs207" href="SHS 207.jpg" target="_blank"><div class="label a39"><h4 id="shs207">SHS 207</h4></div></a>
+  <a id="img_in_shs206" href="SHS 206.jpg" target="_blank"><div class="label a40"><h4 id="shs206">SHS 206</h4></div></a>
+  <a id="img_in_shs205" href="SHS 205.jpg" target="_blank"><div class="label a41"><h4 id="shs205">SHS 205</h4></div></a>
+  <a id="img_in_shs204" href="SHS 204.jpg" target="_blank"><div class="label a42"><h4 id="shs204">SHS 204</h4></div></a>
+  <a id="img_in_shs203" href="SHS 302.jpg" target="_blank"><div class="label a43"><h4 id="shs203">SHS 203</h4></div></a>
+  <a id="img_in_shs202" href=""><div class="label a44"><h4 id="shs202">SHS 202</h4></div></a>
+  <a id="img_in_shs201" href="SHS 201.jpg" target="_blank"><div class="label a46"><h4 id="shs201">SHS 201</h4></div></a>
+  <a id="img_in_ncb201" href="NCB 201.jpg" target="_blank"><div class="label a47"><h4 id="ncb201">NCB 201</h4></div></a>
+  <a id="img_in_crs2" href=""><div class="label a48"><h4 id="crs2">CR</h4></div></a>
+  <a id="img_in_nb201" href="NB 201.jpg" target="_blank"><div class="label a49"><h4 id="nb201">NB 201</h4></div></a>
+  <a id="img_in_highschoollib" href="HIGH SCHOOL LIBRARY_.jpg" target="_blank"><div class="label a50"><h4 id="highschoollib">High School Library</h4></div></a>
+  <a id="img_in_cb209" href="CB 209.jpg" target="_blank"><div class="label a51"><h4 id="cb209">CB 209</h4></div></a>
+  <a id="img_in_cb10" href="CB 210.jpg" target="_blank"><div class="label a52"><h4 id="cb10">CB 210</h4></div></a>
+  <a id="img_in_cb211" href="CB 211.jpg" target="_blank"><div class="label a53"><h4 id="cb211">CB 211</h4></div></a>
+  <a id="img_in_cb208" href="CB 208(1).jpg" target="_blank"><div class="label a54"><h4 id="cb208">CB 208</h4></div></a>
+  <a id="img_in_cb207" href="CB 207.jpg" target="_blank"><div class="label a55"><h4 id="cb207">CB 207</h4></div></a>
+  <a id="img_in_cb206" href="CB 206.jpg" target="_blank"><div class="label a56"><h4 id="cb206">CB 206</h4></div></a>
+  <a id="img_in_cb205" href="CB 205.jpg" target="_blank"><div class="label a57"><h4 id="cb205">CB 205</h4></div></a>
+  <a id="img_in_crs1" href=""><div class="label a58"><h4 id="crs1">CR</h4></div></a>
+  
+
+</div>
+  <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Neque rem omnis molestias illum, repudiandae, veritatis unde illo sint cupiditate ut quas harum, ex velit? Id dolorem quaerat vero mollitia sunt.</p>
+
+</div>
+</section>
+<br><br>
+
+
+<section id="tmap">
+  <div class="floor3">
+<h1 id="ttext">Third Floor</h1>
+<div class="map-container">
+  <img src="f3.jpg" class="floor-image">
+  
+<a id="img_in_crt3" href=""><div class="label c1"><h4 id="crt3">CR</h4></div></a>
+<a id="img_in_cb304" href="CB 304.jpg" target="_blank"><div class="label c2"><h4 id="cb304">CB 304</h4></div></a>
+<a id="img_in_cb303" href="CB 303.jpg" target="_blank"><div class="label c3"><h4 id="cb303">CB 303</h4></div></a>
+<a id="img_in_cb302" href="CB 302.jpg" target="_blank"><div class="label c4"><h4 id="cb302">CB 302</h4></div></a>
+<a id="img_in_cb301" href="CB 301.jpg" target="_blank"><div class="label c5"><h4 id="cb301">CB 301</h4></div></a>
+<a id="img_in_mb301" href="CB 301.jpg" target="_blank"><div class="label c8"><h4 id="mb301">MB 301</h4></div></a>
+<a id="img_in_mb302" href="MB 301.jpg" target="_blank"><div class="label c9"><h4 id="mb302">MB 302</h4></div></a>
+<a id="img_in_mb303" href="MB 302.jpg" target="_blank"><div class="label c10"><h4 id="mb303">MB 303</h4></div></a>
+<a id="img_in_crt2" href=""><div class="label c11"><h4 id="crt2">CR</h4></div></a>
+<a id="img_in_shs311" href="SHS 311.jpg" target="_blank"><div class="label c14"><h4 id="shs311">SHS 311</h4></div></a>
+<a id="img_in_shs310" href="SHS 310.jpg" target="_blank"><div class="label c15"><h4 id="shs310">SHS 310</h4></div></a>
+<a id="img_in_shs309" href="SHS 309.jpg" target="_blank"><div class="label c16"><h4 id="shs309">SHS 309</h4></div></a>
+<a id="img_in_shs308" href="SHS 308.jpg" target="_blank"><div class="label c17"><h4 id="shs308">SHS 308</h4></div></a>
+<a id="img_in_shs307" href="SHS 307.jpg" target="_blank"><div class="label c18"><h4 id="shs307">SHS 307</h4></div></a>
+<a id="img_in_shs306" href="SHS 306.jpg" target="_blank"><div class="label c19"><h4 id="shs306">SHS 306</h4></div></a>
+<a id="img_in_shs305" href="SHS 305.jpg" target="_blank"><div class="label c20"><h4 id="shs305">SHS 305</h4></div></a>
+<a id="img_in_shs304" href="SHS 304.jpg" target="_blank"><div class="label c21"><h4 id="shs304">SHS 304</h4></div></a>
+<a id="img_in_shs303" href="SHS 303.jpg" target="_blank"><div class="label c22"><h4 id="shs303">SHS 303</h4></div></a>
+<a id="img_in_shs302" href="SHS 302.jpg" target="_blank"><div class="label c23"><h4 id="shs302">SHS 302</h4></div></a>
+<a id="img_in_shs301" href="SHS 310.jpg" target="_blank"><div class="label c24"><h4 id="shs301">SHS 301</h4></div></a>
+<a id="img_in_shs300" href="SHS 300.jpg" target="_blank"><div class="label c25"><h4 id="shs300">SHS 300</h4></div></a>
+<a id="img_in_ncb301" href="NCB 301.jpg" target="_blank"><div class="label c26"><h4 id="ncb301">NCB 301</h4></div></a>
+<a id="img_in_cb309defensetactictoom" href="DEFENSE TACTIC ROOM CB 311.jpg" target="_blank"><div class="label c30"><h4 id="cb309defensetactictoom">CB 309 DEFENSE <br>TACTIC ROOM</h4></div></a>
+<a id="img_in_cb310courtrm" href="COURT ROOM CB 310.jpg" target="_blank"><div class="label c31"><h4 id="cb310courtroom">CB 310 <br>COURTROOM</h4></div></a>
+<a id="img_in_cb311" href="CB 309.jpg" target="_blank"><div class="label c32"><h4 id="cb311">CB 311</h4></div></a>
+<a id="img_in_cb308" href="CB 308.jpg" target="_blank"><div class="label c33"><h4 id="cb308">CB 308</h4></div></a>
+<a id="img_in_cb307" href="CB 307.jpg" target="_blank"><div class="label c34"><h4 id="cb307">CB 307</h4></div></a>
+<a id="img_in_cb306" href="CB 306.jpg" target="_blank"><div class="label c35"><h4 id="cb306">CB 306</h4></div></a>
+<a id="img_in_cb305" href="CB 305.jpg" target="_blank"><div class="label c36"><h4 id="cb305">CB 305</h4></div></a>
+<a id="img_in_crt" href=""><div class="label c37"><h4 id="crt">CR</h4></div></a>
+
+
+</div>
+  <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Neque rem omnis molestias illum, repudiandae, veritatis unde illo sint cupiditate ut quas harum, ex velit? Id dolorem quaerat vero mollitia sunt.</p>
+
+</div>
+</section>
+<br><br>
+
+
+<section id="flmap">
+  <div class="floor4">
+<h1 id="ttext">Fourt Floor</h1>
+<div class="map-container">
+  <img src="f4.jpg" class="floor-image">
+  <a id="img_in_booth" href=""><div class="label d1"><h4 id="booth">BOOTH</h4></div></a>
+  <a id="img_in_court" href=""><div class="label d2"><h4 id="court">COURT</h4></div></a>
+  <a id="img_in_bench" href=""><div class="label d3"><h4 id="bench">BENCH</h4></div></a>
+  <a id="img_in_crfc" href=""><div class="label d4"><h4 id="crfc">CR</h4></div></a>
+  <a id="img_in_ncb401" href="NCB 401.jpg" target="_blank"><div class="label d5"><h4 id="ncb401">NCB 401</h4></div></a>
+  <a id="img_in_crf" href=""><div class="label d6"><h4 id="crf">CR</h4></div></a>
+  </div>
+  <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Neque rem omnis molestias illum, repudiandae, veritatis unde illo sint cupiditate ut quas harum, ex velit? Id dolorem quaerat vero mollitia sunt.</p>
+</div>
+</section>
+<br><br>
+<section id="-------search bar------"></section>
+
+<div class="ser"><h3>Search Any Room Here</h3></div>
+    <div class="searchb">
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Type to search..."
+        onkeyup="searchItem()">
+</div>
+<div class="room-container">
+    <a href="NF 105 GUEST ROOM_.jpg" target="_blank"><div id="guest_room"><img src="NF 105 GUEST ROOM_.jpg"><p>Guest Room</p></div></a>
+    <a href="HOT KITCHEN_.jpg" target="_blank"><div id="hot_kitchen"><img src="HOT KITCHEN_.jpg"><p>Hot Kitchen</p></div></a>
+    <a href="NF 101 Chemistry Laboratory_.jpg" target="_blank"><div id="nf_chemistry_laboratory"><img src="NF 101 Chemistry Laboratory_.jpg"><p>NF CHEMISTRY LABORATORY</p></div></a>
+    <a href="Asian and Cold Kitchen.jpg" target="_blank"><div id="asian_kitchen"><img src="Asian and Cold Kitchen.jpg"><p>ASIAN KITCHEN</p></div></a>
+    <a href="Asian and Cold Kitchen.jpg" target="_blank"><div id="cold_kitchen"><img src="Asian and Cold Kitchen.jpg"><p>COLD KITCHEN</p></div></a>
+    <a href="FUNCTION ROOM.jpg" target="_blank"><div id="function_room"><img src="FUNCTION ROOM.jpg"><p>FUNCTION ROOM</p></div></a>
+    <a href="STO.jpg" target="_blank"><div id="stock_room"><img src="STO.jpg"><p>STOCK ROOM</p></div></a>
+    <a href="MOCK TRAVEL OFFICE.jpg" target="_blank"><div id="mock_travel_office"><img src="MOCK TRAVEL OFFICE.jpg"><p>MOCK TRAVEL OFFICE</p></div></a>
+    <a href="RECORDS SECTION_.jpg" target="_blank"><div id="record_section"><img src="RECORDS SECTION_.jpg"><p>RECORD SECTION</p></div></a>
+    <a href="OFFICE OF THE ELEMENTARY PRINCIPAL_.jpg" target="_blank"><div id="office_of_elementary_principal"><img src="OFFICE OF THE ELEMENTARY PRINCIPAL_.jpg"><p>OFFICE OF ELEMENTARY PRINCIPAL</p></div></a>
+    <a href="NF 108 SCIENCE LABORATORY STOCK ROOM.jpg" target="_blank"><div id="nf_108_science_laboratory_stockroom"><img src="NF 108 SCIENCE LABORATORY STOCK ROOM.jpg"><p>NF 108 SCIENCE LABORATORY</p></div>v
+    <a href="NF 101 Chemistry Laboratory_.jpg" target="_blank"><div id="nf109_chemistry"><img src="NF 109 CHEMISTRY_.jpg"><p>NF 109 Chemistry</p></div></a>
+    <a href="NF 110 BIOLOGY_.jpg" target="_blank"><div id="nf110_biology"><img src="NF 110 BIOLOGY_.jpg"><p>NF 110 BIOLOGY</p></div></a>
+    <a href="NF 111 PHYSICS LABORATORY_.jpg" target="_blank"><div id="nf111_physics_laboratory"><img src="NF 111 PHYSICS LABORATORY_.jpg"><p>NF 111 PHISICAL LABORATORY</p></div></a>
+    <a href=""><div id="consultation_rm" target="_blank"><img src=""><p>Consultation Room</p></div></a>
+    <a href="MB 102.jpg" target="_blank"><div id="mb102"><img src="MB 102.jpg"><p>MB 102</p></div></a>
+    <a href="MB 101.jpg" target="_blank"><div id="mb101"><img src="MB 101.jpg"><p>MB 101</p></div></a>
+    <a href="NB 101 & NB 202.jpg" target="_blank"><div id="nb102"><img src="NB 101 & NB 202.jpg"><p>NB 102</p></div></a>
+    <a href="NB 101 & NB 202.jpg" target="_blank"><div id="nb101"><img src="NB 101 & NB 202.jpg"><p>NB 101</p></div></a>
+    <a href="TLE ROOM.jpg" target="_blank"><div id="tle_room"><img src="TLE ROOM.jpg"><p>TLE Room</p></div></a>
+    <a href="MIDWIFERY BA 101.jpg" target="_blank" ><div id="ba101_midwifery"><img src="MIDWIFERY BA 101.jpg"><p>BA 101 Midwifery</p></div></a>
+    <a href="AUDIO VISUAL ROOM BA 102.jpg" target="_blank"><div id="ba102_audio_visual_room"><img src="AUDIO VISUAL ROOM BA 102.jpg"><p>BA 102 AUdio Visual Room</p></div></a>
+    <a href="JUNIOR HIGH FACULTY_.jpg" target="_blank"><div id="ba103_junior_high_faculty"><img src="JUNIOR HIGH FACULTY_.jpg"><p>BA 103 Junior High Faculty</p></div></a>
+    <a href="OFFICE FOR STUDENT AFFAIRS_.jpg" target="_blank"><div id="osa"><img src="OFFICE FOR STUDENT AFFAIRS_.jpg"><p>OSA</p></div></a>
+    <a href="DigiCom.jpg" target="_blank"><div id="digicom"><img src="DigiCom.jpg"><p>DiGicom</p></div></a>
+    <a href="GUIDANCE OFFICE.jpg" target="_blank"><div id="guidance_office"><img src="GUIDANCE OFFICE.jpg"><p>GUIDANCE OFFICE</p></div></a>
+    <a href="BURSAR.jpg" target="_blank"><div id="bursar"><img src="BURSAR.jpg"><p>Bursar</p></div></a>
+    <a href="CB GROUNDS_STAGE.jpg" target="_blank"><div id="stage"><img src="CB GROUNDS_STAGE.jpg"><p>STAGE</p></div></a>
+    <a href="SHS 110.jpg" target="_blank"><div id="shs110"><img src="SHS 110.jpg"><p>SHS 110</p></div></a>
+    <a href="SHS 109.jpg" target="_blank"><div id="shs109"><img src="SHS 109.jpg"><p>SHS 109</p></div></a>
+    <a href="" target="_blank"><div id="shs108"><img src=""><p>SHS 108</p></div></a>
+    <a href="" target="_blank"><div id="shs107"><img src=""><p>SHS 107</p></div></a>
+    <a href="SHS 106.jpg" target="_blank"><div id="shs106"><img src="SHS 106.jpg"><p>SHS 106</p></div></a>
+    <a href="SHS 105.jpg" target="_blank"><div id="shs105"><img src="SHS 105.jpg"><p>SHS 105</p></div></a>
+    <a href="OFFICE OF THE ASSISTANT VICE PRESIDENT_.jpg" target="_blank"><div id="office_of_the_vice_principal"><img src="OFFICE OF THE ASSISTANT VICE PRESIDENT_.jpg"><p>Office of The vice Principal</p></div></a>
+    <a href="CLINIC SHS 101.jpg" target="_blank"><div id="clinic"><img src="CLINIC SHS 101.jpg"><p>Clinic</p></div></a>
+    <a href="SENIOR HIGH FACULTY_.jpg" target="_blank"><div id="senior_high_school_faculty"><img src="SENIOR HIGH FACULTY_.jpg"><p>Senior High School Faculty</p></div></a>
+    <a href="OFFICE OF THE HIGH SCHOOL PRINCIPAL_.jpg" target="_blank"><div id="office_of_the_high_school_principal"><img src="OFFICE OF THE HIGH SCHOOL PRINCIPAL_.jpg"><p>Office of the High School Principal</p></div></a>
+    <a href="MAIN GATE.jpg" target="_blank"><div id="maingate"><img src="MAIN GATE.jpg"><p>MAIN GATE</p></div></a>
+    <a href="CANTEEN(2).jpg" target="_blank"><div id="canteen_maingate"><img src="CANTEEN(2).jpg"><p>Canteen Main gate</p></div></a>
+    <a href="CANTEEN(1).jpg" target="_blank"><div id="canteen_mb"><img src="CANTEEN(1).jpg"><p>Canteen</p></div></a>
+    <a href="CANTEEN.jpg" target="_blank"><div id="canteen_cb"><img src="CANTEEN.jpg"><p>Canteen</p></div></a>
+    <a href="NC 101.jpg" target="_blank"><div id="ncb101"><img src="NC 101.jpg"><p>NCB 101</p></div></a>
+
+    <a href="NF 201 COMPUTER LABORATORY 1.jpg" target="_blank"><div id="nf201_computer_lab"><img src="NF 201 COMPUTER LABORATORY 1.jpg"><p>NF 201 Computer Lab</p></div></a>
+    <a href="NF 202 COMPUTER LABORATORY 2.jpg" target="_blank"><div id="nf202_computer_lab"><img src="NF 202 COMPUTER LABORATORY 2.jpg"><p>NF 202 CompuTEr Lab</p></div></a>
+    <a href="NF 203.jpg" target="_blank"><div id="nf203"><img src="NF 203.jpg"><p>NF 203</p></div></a>
+    <a href="NF 204.jpg" target="_blank"><div id="nf204"><img src="NF 204.jpg"><p>NF 204</p></div></a>
+    <a href="NF 205(1).jpg" target="_blank"><div id="nf205"><img src="NF 205.jpg"><p>NF 205</p></div></a>
+    <a href="NF 206 COLLEGE LIBRARY_.jpg" target="_blank"><div id="college_library"><img src="NF 206 COLLEGE LIBRARY_.jpg"><p>College Library</p></div></a>
+    <a href="DEAN_S OFFICE.jpg" target="_blank"><div id="nf208_deans_office"><img src="DEAN_S OFFICE.jpg"><p>NF 208 Dean's Office</p></div></a>
+    <a href="NF 209.jpg" target="_blank"><div id="nf209"><img src=""><p>NF 209</p></div></a>
+    <a href="NF 210.jpg" target="_blank"><div id="nf210"><img src="NF 210.jpg"><p>NF210</p></div></a>
+    <a href="NF 211.jpg" target="_blank"><div id="nf211"><img src="NF 211.jpg"><p>NF211</p></div></a>
+    <a href="ACCREDITATION & SERVER ROOM.jpg" target="_blank"><div id="accredation_room"><img src="ACCREDITATION & SERVER ROOM.jpg"><p>Accreditation room</p></div></a>
+    <a href="MB 203.jpg" target="_blank"><div id="mb203"><img src="MB 203.jpg"><p>MB 203</p></div></a>
+    <a href="MB 202.jpg" target="_blank"><div id="mb202"><img src="MB 202.jpg"><p>MB 202</p></div></a>
+    <a href="MB 201.jpg" target="_blank"><div id="mb201"><img src="MB 201.jpg"><p>MB 201</p></div></a>
+    <a href="NB 202.jpg" target="_blank"><div id="nb202"><img src="NB 202.jpg"><p>NB 202</p></div></a>
+    <a href="NB 201.jpg" target="_blank"><div id="nb201"><img src="NB 201.jpg"><p>NB 201</p></div></a>
+    <a href="OFFICE OF THE ASSISTANT VICE PRESIDENT_.jpg" target="_blank"><div id="office_of_avp"><img src="OFFICE OF THE ASSISTANT VICE PRESIDENT_.jpg"><p>office of Avp</p></div></a>
+    <a href="HIGH SCHOOL LIBRARY_.jpg" target="_blank"><div id="high_school_library"><img src="HIGH SCHOOL LIBRARY_.jpg"><p>High School library</p></div></a>
+    <a href="ELEMENTARY LIBRARY_.jpg" target="_blank"><div id="elementary_library"><img src="ELEMENTARY LIBRARY_.jpg"><p>Elementary LIBRARY</p></div></a>
+    <a href="" target="_blank"><div id="shs210"><img src=""><p>SHS 210</p></div></a>
+    <a href="SHS 209.jpg" target="_blank"><div id="shs209"><img src="SHS 209.jpg"><p>SHS 209</p></div></a>
+    <a href="SHS 208.jpg" v><div id="shs208"><img src="SHS 208.jpg"><p>SHS 208</p></div></a>
+    <a href="SHS 207.jpg" target="_blank"><div id="shs207"><img src="SHS 207.jpg"><p>SHS 207</p></div></a>
+    <a href="SHS 206.jpg" target="_blank"><div id="shs206"><img src="SHS 206.jpg"><p>SHS 206</p></div></a>
+    <a href="SHS 205.jpg" target="_blank"><div id="shs205"><img src="SHS 205.jpg"><p>SHS 205</p></div></a>
+    <a href="SHS 204.jpg" target="_blank"><div id="shs204"><img src="SHS 204.jpg"><p>SHS 204</p></div></a>
+    <a href="" target="_blank"><div id="shs203"><img src=""><p>SHS 203</p></div></a>
+    <a href="" target="_blank"><div id="shs202"><img src=""><p>SHS 202</p></div></a>
+    <a href="SHS 201.jpg" target="_blank"><div id="shs201"><img src="SHS 201.jpg"><p>SHS 201</p></div></a>
+    <a href="NCB 201.jpg" target="_blank"><div id="ncb201"><img src="NCB 201.jpg"><p>NCB 201</p></div></a>
+    <a href="CB 201.jpg" target="_blank"><div id="cb201"><img src="CB 201.jpg"><p>CB 201</p></div></a>
+    <a href="CB 202.jpg" target="_blank"><div id="cb202"><img src="CB 202.jpg"><p>CB 202</p></div></a>
+    <a href="CB 203.jpg" target="_blank"><div id="cb203"><img src="CB 203.jpg"><p>CB 203</p></div></a>
+    <a href="CB 204.jpg" target="_blank"><div id="cb204"><img src="CB 204.jpg"><p>CB 204</p></div></a>
+    <a href="CB 205.jpg" target="_blank"><div id="cb205"><img src="CB 205.jpg"><p>CB 205</p></div></a>
+    <a href="CB 206.jpg" target="_blank"><div id="cb206"><img src="CB 206.jpg"><p>CB 206</p></div></a>
+    <a href="CB 207.jpg" target="_blank"><div id="cb207"><img src="CB 207.jpg"><p>CB 207</p></div></a>
+    <a href="CB 208(1).jpg" target="_blank"><div id="cb208"><img src="CB 208.jpg"><p>CB 208</p></div></a>
+    <a href="CB 209.jpg" target="_blank"><div id="cb209"><img src="CB 209.jpg"><p>CB 209</p></div></a>
+    <a href="CB 210.jpg" target="_blank"><div id="cb210"><img src="CB 210.jpg"><p>CB 210</p></div></a>
+    <a href="CB 211.jpg" target="_blank"><div id="cb211"><img src="CB 211.jpg"><p>CB 211</p></div></a>
+
+    <a href="MB 303.jpg" target="_blank"><div id="mb303"><img src="MB 303.jpg"><p>MB 303</p></div></a>
+    <a href="MB 302.jpg" target="_blank"><div id="mb302"><img src="MB 302.jpg"><p>MB 302</p></div></a>
+    <a href="MB 301.jpg" target="_blank"><div id="mb301"><img src="MB 301.jpg"><p>MB 301</p></div></a>
+    <a href="SHS 311.jpg" target="_blank"><div id="shs311"><img src="SHS 311.jpg"><p>SHS 311</p></div></a>
+    <a href="SHS 310.jpg" target="_blank"><div id="shs310"><img src="SHS 310.jpg"><p>SHS 310</p></div></a>
+    <a href="SHS 309.jpg" target="_blank"><div id="shs309"><img src="SHS 309.jpg"><p>SHS 309</p></div></a>
+    <a href="SHS 308.jpg" target="_blank"><div id="shs308"><img src="SHS 308.jpg"><p>SHS 308</p></div></a>
+    <a href="SHS 307.jpg"target="_blank"><div id="shs307"><img src="SHS 307.jpg"><p>SHS 307</p></div></a>
+    <a href="SHS 306.jpg" target="_blank"><div id="shs306"><img src="SHS 306.jpg"><p>SHS 306</p></div></a>
+    <a href="SHS 305.jpg"target="_blank"><div id="shs305"><img src="SHS 305.jpg"><p>SHS 305</p></div></a>
+    <a href="SHS 304.jpg"target="_blank"><div id="shs304"><img src="SHS 304.jpg"><p>SHS 304</p></div></a>
+    <a href="SHS 303.jpg" target="_blank"><div id="shs303"><img src="SHS 303.jpg"><p>SHS 303</p></div></a>
+    <a href="SHS 302.jpg" target="_blank"><div id="shs302"><img src="SHS 302.jpg"><p>SHS 302</p></div></a>
+    <a href="SHS 310.jpg" target="_blank"><div id="shs301"><img src="SHS 301.jpG"><p>SHS 301</p></div></a>
+    <a href="SHS 300.jpg" target="_blank"><div id="shs300"><img src="SHS 300.jpg"><p>SHS 300</p></div></a>
+    <a href="NCB 301.jpg" target="_blank"><div id="ncb301"><img src="NCB 301.jpg"><p>NCB 301</p></div></a>
+    <a href="CB 301.jpg" target="_blank"><div id="cb301"><img src="CB 301.jpg"><p>CB 301</p></div></a>
+    <a href="CB 302.jpg" target="_blank"><div id="cb302"><img src="CB 302.jpg"><p>CB 302</p></div></a>
+    <a href="CB 303.jpg" target="_blank"><div id="cb303"><img src="CB 303.jpg"><p>CB 303</p></div></a>
+    <a href="CB 304.jpg" target="_blank"><div id="cb304"><img src="CB 304.jpg"><p>CB 304</p></div></a>
+    <a href="CB 305.jpg" target="_blank"><div id="cb305"><img src="CB 305.jpg"><p>CB 305</p></div></a>
+    <a href="CB 306.jpg" target="_blank"><div id="cb306"><img src="CB 306.jpg"><p>CB 306</p></div></a>
+    <a href="CB 307.jpg" target="_blank"><div id="cb307"><img src="CB 307.jpg"><p>CB 307</p></div></a>
+    <a href="CB 308.jpg" target="_blank"><div id="cb308"><img src="CB 308.jpg"><p>CB 308</p></div></a>
+    <a href="CB 309.jpg" target="_blank"><div id="cb309"><img src="CB 309.jpg"><p>CB 309</p></div></a>
+    <a href="COURT ROOM CB 310.jpg" target="_blank"><div id="cb310_courtroom"><img src="COURT ROOM CB 310.jpg"><p>CB 310 Court Room</p></div></a>
+    <a href="DEFENSE TACTIC ROOM CB 311.jpg" target="_blank"><div id="cb311_defense_tactic_room"><img src="DEFENSE TACTIC ROOM CB 311.jpg"><p>CB 311 Defense Tactic Room</p></div></a>
+
+    <a href="" target="_blank"><div id="booth"><img src=""><p>Booth</p></div></a>
+    <a href="NCB 401.jpg" target="_blank"><div id="ncb401"><img src="NCB 401.jpg"><p>NCB 401</p></div></a>
+    <a href="" target="_blank"><div id="bench"><img src=""><p>Bench</p></div></a>
+    <a href="" target="_blank"><div id="court"><img src=""><p>Court</p></div></a>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+
+// Load saved href changes
+window.onload = function () {
+
+    for (let key in localStorage) {
+
+        if (key.startsWith("href_")); {
+            let id = key.replace("href_", "");
+            let value = localStorage.getItem(key);
+
+            let link = document.getElementById(id);
+            if (link) {
+                link.href = value;
+            }
+        }
+
+        if (key.startsWith("text_")) {
+            let id = key.replace("text_", "");
+            let value = localStorage.getItem(key);
+
+            let h4 = document.getElementById(id);
+            if (h4) {
+                h4.innerText = value;
+            }
+        }
+    }
+}
+
+function openEditor() {
+    window.open("editor.html", "Editor", "width=800,height=700");
+}
+
+</script>
+<script src="script.js"></script>
+</body>
+</html>
+
+

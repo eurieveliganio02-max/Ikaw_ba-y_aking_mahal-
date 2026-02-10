@@ -1,0 +1,43 @@
+@import url('href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
+
+h1{
+    font-family: "Oswald", sans-serif;
+    font-size: 3.5em;
+}
+
+p{
+    font-family: "SN Pro", sans-serif;
+
+}
+
+
+
+.btndiv{
+    display: flex;
+    gap: 4em;
+    transform: translateY(25vh);
+
+}
+#hay{
+    color: rgb(240, 232, 232);
+    border: .1em solid black;
+    font-size: 1.5em;
+    padding: 1.3em;
+    background: rgb(120, 161, 175);
+    font-family: "Oswald", sans-serif;
+    border-radius: 1em;
+}
+#hayt{
+    color: rgb(240, 232, 232);
+    border: .1em solid black;
+    font-size: 1.5em;
+    padding: 1.3em;
+    background: rgb(54, 66, 70);
+    font-family: "Oswald", sans-serif;
+    border-radius: 1em;
+}
+
+a{
+    text-decoration: none;
+
+}

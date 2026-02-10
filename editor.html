@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+<link rel="stylesheet" href="style.css">
+<!--style>
+
+body {
+    font-family: Arial;
+    background: #f0f0f0;
+    padding: 20px;
+}
+
+.panel {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 700px;
+    margin: auto;
+    box-shadow: 0 0 10px #ccc;
+}
+
+h2 {
+    text-align: center;
+}
+
+.section {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+select, input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+button {
+    padding: 8px 12px;
+    margin-right: 10px;
+}
+
+.apply {
+    background: green;
+    color: white;
+}
+
+.remove {
+    background: red;
+    color: white;
+}
+
+</style-->
+
+</head>
+
+<body>
+
+<div class="panel">
+
+<h2>ADMIN EDITOR PANEL</h2>
+
+
+<div class="section">
+<h3>Edit Image Link ("http://www.example.com" or "folder_name/image_name.jpg") </h3>
+
+<label>Select ID</label>
+<select id="linkList"></select>
+
+<label>New Link:</label>
+<input type="text" id="hrefValue">
+
+<button class="apply" onclick="applyHref()">Apply Change</button>
+<button class="remove" onclick="removeHref()">Remove Change</button>
+
+</div>
+
+
+
+<div class="section">
+<h3>Edit Room Text</h3>
+
+<label>Select Room ID</label>
+<select id="textList"></select>
+
+<label>New Text:</label>
+<input type="text" id="textValue">
+
+<button class="apply" onclick="applyText()">Apply Change</button>
+<button class="remove" onclick="removeText()">Remove Change</button>
+
+</div>
+
+
+<div class="section">
+<h3>System</h3>
+<button onclick="resetAll()">RESET ALL SAVED CHANGES</button>
+</div>
+<button onclick="showChange()">Change Password</button>
+
+<div id="changeSection" style="display:none;">
+    <h3>Change Password</h3>
+
+    <input type="password" id="oldpass" placeholder="Old Password">
+    <input type="password" id="newpass" placeholder="New Password">
+
+    <button onclick="changePassword()">Apply Change</button><script>
+        function showChange() {
+    document.getElementById("changeSection").style.display = "block";
+}
+
+
+
+// CHANGE PASSWORD FUNCTION
+function changePassword() {
+
+    var oldpass = document.getElementById("oldpass").value;
+    var newpass = document.getElementById("newpass").value;
+
+    var savedPass = localStorage.getItem("password");
+
+    if (oldpass != savedPass) {
+        alert("Old password incorrect!");
+        return;
+    }
+
+    if (newpass == "") {
+        alert("New password cannot be empty!");
+        return;
+    }
+
+    localStorage.setItem("password", newpass);
+
+    alert("Password changed successfully!");
+
+    document.getElementById("changeSection").style.display = "none";
+}
+
+    </script>
+</div>
+
+</div>
+
+
+<script>
+
+// ----------- LOAD ALL IDS INTO DROPDOWNS -----------
+
+function loadIDs() {
+
+    let links = window.opener.document.getElementsByTagName("a");
+    let h4s = window.opener.document.getElementsByTagName("h4");
+
+    let linkList = document.getElementById("linkList");
+    let textList = document.getElementById("textList");
+
+    linkList.innerHTML = "";
+    textList.innerHTML = "";
+
+    for (let a of links) {
+        if (a.id) {
+            let opt = document.createElement("option");
+            opt.value = a.id;
+            opt.text = a.id;
+            linkList.appendChild(opt);
+        }
+    }
+
+    for (let h4 of h4s) {
+        if (h4.id) {
+            let opt = document.createElement("option");
+            opt.value = h4.id;
+            opt.text = h4.id;
+            textList.appendChild(opt);
+        }
+    }
+}
+
+loadIDs();
+
+
+// ----------- HREF FUNCTIONS -----------
+
+function applyHref() {
+
+    let id = document.getElementById("linkList").value;
+    let value = document.getElementById("hrefValue").value;
+
+    let link = window.opener.document.getElementById(id);
+
+    if (link) {
+        link.href = value;
+        localStorage.setItem("href_" + id, value);
+        alert("Saved permanently!");
+    }
+}
+
+
+function removeHref() {
+
+    let id = document.getElementById("linkList").value;
+
+    let link = window.opener.document.getElementById(id);
+
+    if (link) {
+        link.href = "";
+        localStorage.removeItem("href_" + id);
+        alert("Removed!");
+    }
+}
+
+
+
+// ----------- TEXT FUNCTIONS -----------
+
+function applyText() {
+
+    let id = document.getElementById("textList").value;
+    let value = document.getElementById("textValue").value;
+
+    let h4 = window.opener.document.getElementById(id);
+
+    if (h4) {
+        h4.innerText = value;
+        localStorage.setItem("text_" + id, value);
+        alert("Saved permanently!");
+    }
+}
+
+
+function removeText() {
+
+    let id = document.getElementById("textList").value;
+
+    let h4 = window.opener.document.getElementById(id);
+
+    if (h4) {
+        h4.innerText = "";
+        localStorage.removeItem("text_" + id);
+        alert("Removed!");
+    }
+}
+
+
+
+// ----------- RESET ALL -----------
+
+function resetAll() {
+
+    if (confirm("Are you sure to delete ALL saved changes?")) {
+
+        for (let key in localStorage) {
+
+            if (key.startsWith("href_") || key.startsWith("text_")) {
+                localStorage.removeItem(key);
+            }
+        }
+
+        alert("All changes reset!");
+
+        window.opener.location.reload();
+    }
+}
+
+</script>
+
+</body>
+</html>

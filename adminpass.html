@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - A.U.M.V.S</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- Page Specific Centering --- */
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 100%);
+            padding: 20px;
+        }
+
+        /* --- Login Card Specifics --- */
+        .login-card {
+            background: var(--white);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .login-card h2 {
+            margin-bottom: 25px;
+            color: var(--dark);
+            font-size: 1.5rem;
+        }
+
+        .login-card i.fa-lock {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* Inputs & Buttons override for this specific card */
+        .login-card input {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            transition: border-color 0.3s;
+        }
+
+        .login-card input:focus {
+            border-color: var(--primary);
+        }
+
+        .login-card button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px;
+            font-size: 1rem;
+            background-color: var(--dark);
+            color: white;
+            border-radius: 8px;
+        }
+
+        .login-card button:hover {
+            background-color: #334155;
+        }
+
+        /* Success Button Style */
+        #goButton {
+            background-color: var(--primary); /* Blue for success action */
+            margin-top: 20px;
+        }
+        
+        #goButton:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Message Styling */
+        #message {
+            margin-top: 15px;
+            font-weight: 600;
+            min-height: 24px; /* Prevents layout jump */
+        }
+
+        /* Toggle Change Password Link */
+        .toggle-change {
+            display: block;
+            margin-top: 20px;
+            color: var(--gray);
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .toggle-change:hover {
+            color: var(--primary);
+        }
+
+        #changeSection {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            animation: fadeIn 0.3s ease;
+        }
+
+        #password{
+            padding: 1.3em;
+            border-radius: 12px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-card">
+    
+    <i class="fa-solid fa-lock"></i>
+    <h2>Admin Access</h2>
+
+    <input type="password" id="password" placeholder="Enter Admin Password">
+
+    <button onclick="checkPassword()">
+        <i class="fa-solid fa-arrow-right-to-bracket"></i> Login
+    </button>
+
+    <p id="message"></p>
+
+    <a href="index.html" style="text-decoration: none;">
+        <button id="goButton" style="display:none;" onclick="openEditor()">
+            <i class="fa-solid fa-screwdriver-wrench"></i> Manage Map
+        </button>
+    </a>
+    <div id="changeSection" style="display:none;">
+        <h3 style="font-size: 1.1rem; margin-bottom: 15px;">Update Credentials</h3>
+
+        <input type="password" id="oldpass" placeholder="Current Password">
+        <input type="password" id="newpass" placeholder="New Password">
+
+        <button onclick="changePassword()" style="background-color: #059669;">
+            <i class="fa-solid fa-check"></i> Apply Change
+        </button>
+        <button onclick="hideChange()" style="background-color: transparent; color: var(--gray); margin-top: 5px;">
+            Cancel
+        </button>
+    </div>
+
+</div>
+
+<script>
+    function openEditor() {
+        window.open("editor.html", "Editor", "width=800,height=700");
+    }
+
+    // SET DEFAULT PASSWORD IF FIRST TIME
+    if (!localStorage.getItem("password")) {
+        localStorage.setItem("password", "1234");
+    }
+
+    // CHECK PASSWORD FUNCTION
+    function checkPassword() {
+        var pass = document.getElementById("password").value;
+        var savedPass = localStorage.getItem("password");
+        var msg = document.getElementById("message");
+
+        if (pass == savedPass) {
+            msg.innerHTML = '<i class="fa-solid fa-circle-check"></i> Access Granted';
+            msg.style.color = "#059669"; // Green
+            
+            // SHOW THE BUTTON ONLY IF CORRECT
+            document.getElementById("goButton").style.display = "block";
+            
+            // Optional: Hide login button to clean up UI
+            // document.querySelector('button[onclick="checkPassword()"]').style.display = 'none';
+
+        } else {
+            msg.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Incorrect Password';
+            msg.style.color = "#ef4444"; // Red
+            document.getElementById("goButton").style.display = "none";
+        }
+    }
+
+    // SHOW CHANGE PASSWORD AREA
+    function showChange() {
+        document.getElementById("changeSection").style.display = "block";
+        document.querySelector(".toggle-change").style.display = "none";
+    }
+
+    // HIDE CHANGE PASSWORD AREA
+    function hideChange() {
+        document.getElementById("changeSection").style.display = "none";
+        document.querySelector(".toggle-change").style.display = "block";
+    }
+
+    // CHANGE PASSWORD FUNCTION
+    function changePassword() {
+        var oldpass = document.getElementById("oldpass").value;
+        var newpass = document.getElementById("newpass").value;
+        var savedPass = localStorage.getItem("password");
+
+        if (oldpass != savedPass) {
+            alert("Old password incorrect!");
+            return;
+        }
+
+        if (newpass == "") {
+            alert("New password cannot be empty!");
+            return;
+        }
+
+        localStorage.setItem("password", newpass);
+        alert("Password changed successfully!");
+        
+        // Reset inputs
+        document.getElementById("oldpass").value = "";
+        document.getElementById("newpass").value = "";
+        
+        hideChange();
+    }
+</script>
+
+</body>
+</html>

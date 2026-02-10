@@ -1,0 +1,24 @@
+function searchItem() {
+    // 1. Get the search term and convert to lowercase for case-insensitive matching
+    const searchInput = document.getElementById("searchInput");
+    const filter = searchInput.value.toLowerCase();
+
+    // 2. Select the container that holds all the room divs
+    const container = document.querySelector(".room-container");
+    
+    // 3. Select all direct child divs (the individual room cards)
+    const items = container.querySelectorAll("div");
+
+    // 4. Loop through every room item automatically
+    items.forEach((item) => {
+        // Get the text content of the room (e.g., from the <p> tag inside)
+        const text = item.innerText || item.textContent;
+
+        // 5. Check if the text matches the search filter
+        if (text.toLowerCase().indexOf(filter) > -1) {
+            item.style.display = ""; // Show item
+        } else {
+            item.style.display = "none"; // Hide item
+        }
+    });
+}

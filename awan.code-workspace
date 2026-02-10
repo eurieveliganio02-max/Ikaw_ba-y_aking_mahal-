@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "../awan"
+		},
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "Map code"
+	}
+}

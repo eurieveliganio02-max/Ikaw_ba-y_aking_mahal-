@@ -1,0 +1,152 @@
+/* --- REPLACEMENT FOR YOUR EXISTING drawRoute FUNCTION --- */
+
+function drawRoute() {
+    const startClass = document.getElementById("startSelect").value;
+    const endClass = document.getElementById("endSelect").value;
+
+    const startEl = document.querySelector("." + startClass);
+    const endEl = document.querySelector("." + endClass);
+
+    if (!startEl || !endEl) {
+        alert("Please select valid rooms.");
+        return;
+    }
+
+    // 1. Find the map container for these rooms
+    const mapContainer = startEl.closest('.map-container');
+    const endContainer = endEl.closest('.map-container');
+
+    if (mapContainer !== endContainer) {
+        alert("Navigation is currently only supported between rooms on the same floor.");
+        return;
+    }
+
+    // 2. Get the specific SVG layer for this floor
+    // (We need to make sure your HTML has an SVG on every floor, see HTML note below)
+    let svg = mapContainer.querySelector("svg");
+    
+    // Create SVG if it doesn't exist for that floor
+    if (!svg) {
+        svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.style.position = "absolute";
+        svg.style.top = "0";
+        svg.style.left = "0";
+        svg.style.width = "100%";
+        svg.style.height = "100%";
+        svg.style.pointerEvents = "none";
+        svg.style.zIndex = "990"; // Just below labels
+        mapContainer.insertBefore(svg, mapContainer.firstChild.nextSibling);
+    }
+
+    // 3. Clear previous lines
+    svg.innerHTML = "";
+
+    // 4. Resize SVG to match the full scrollable area of the image
+    // This fixes the issue where lines get cut off if you scroll down
+    svg.style.width = mapContainer.scrollWidth + "px";
+    svg.style.height = mapContainer.scrollHeight + "px";
+
+    // 5. Calculate Centers using Offset (Relative to the Map Image, NOT the Screen)
+    // specific logic to handle the rotation transforms you have on some labels
+    const getCenter = (element) => {
+        // We use offsetLeft/Top because the map-container is 'relative' 
+        // and labels are 'absolute'. This is robust against scrolling.
+        return {
+            x: element.offsetLeft + (element.offsetWidth / 2),
+            y: element.offsetTop + (element.offsetHeight / 2)
+        };
+    };
+
+    const startPoint = getCenter(startEl);
+    const endPoint = getCenter(endEl);
+
+    // 6. Draw the Path
+    // Simple direct line for now (You can add waypoints back if you map them accurately)
+    const polyline = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+
+    // Drawing a simple path: Start -> End
+    // If you want to use your waypoints, you need to adjust their X/Y to match the image pixels exactly.
+    const points = `${startPoint.x},${startPoint.y} ${endPoint.x},${endPoint.y}`;
+
+    polyline.setAttribute("points", points);
+    polyline.setAttribute("fill", "none");
+    polyline.setAttribute("stroke", "#e74c3c"); // Red color for visibility
+    polyline.setAttribute("stroke-width", "5");
+    polyline.setAttribute("stroke-dasharray", "10,5"); // Dashed line styling
+    polyline.setAttribute("stroke-linecap", "round");
+
+    // Add Start/End Markers
+    addPointMarker(svg, startPoint.x, startPoint.y, "#2ecc71"); // Green Start
+    addPointMarker(svg, endPoint.x, endPoint.y, "#e74c3c"); // Red End
+
+    svg.appendChild(polyline);
+    
+    // Scroll the map to the starting point
+    startEl.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+}
+
+function clearRoute() {
+    // Clear SVGs on all floors
+    document.querySelectorAll(".map-container svg").forEach(svg => svg.innerHTML = "");
+}
+
+// Helper to draw the dots
+function addPointMarker(svg, x, y, color) {
+    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    circle.setAttribute("cx", x);
+    circle.setAttribute("cy", y);
+    circle.setAttribute("r", 8);
+    circle.setAttribute("fill", color);
+    circle.setAttribute("stroke", "#fff");
+    circle.setAttribute("stroke-width", "2");
+    svg.appendChild(circle);
+}
+
+// Ensure options are loaded when page is ready
+document.addEventListener("DOMContentLoaded", function() {
+    loadRoomOptions();
+});
+
+
+
+
+
+
+
+
+
+.map-container {
+    position: relative; /* CRITICAL: This makes the labels and SVG align to this box */
+    width: 100%;
+    max-width: 1366px; 
+    height: 768px; /* Fixed height creates the scrollbar */
+    overflow: auto; /* Allows scrolling */
+    margin: 0 auto;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    background: white;
+    border: 1px solid #e2e8f0;
+}
+
+/* Add this to ensure the SVG sits correctly */
+.map-container svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none; /* Allows clicking through the lines to the rooms below */
+}
+
+
+
+
+
+
+
+
+
+
+<svg id="routeLayer" ... > </svg>
+
+
+
+<svg></svg> 
